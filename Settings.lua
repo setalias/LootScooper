@@ -15,20 +15,8 @@ ns.DEFAULTS.lootKeyChosen = true
 
 -- ----------------------------------------------------------------- pages
 
--- A page made of LootPage's sections, with the preview strip on top.
-local function Sections(...)
-	local names = { ... }
-	return function(page)
-		LootPage.Follow(page)
-		for _, name in ipairs(names) do
-			LootPage[name](page)
-		end
-	end
-end
-
--- The Options page: sounds and the minimap button.
+-- The page with the minimap button.
 local function BuildOptions(page)
-	LootPage.Sounds(page)
 	page:Section(L["Minimap"])
 	page:Check(L["Show the minimap button"], nil, function()
 		return not ns.db.minimapHide
@@ -46,22 +34,24 @@ local function BuildHelp(page)
 	end
 end
 
--- The pages, top to bottom.
-local PAGES = {
-	{ group = "LootScooper", power = { get = function()
-		return ns.LootKey.IsOn()
-	end, set = function(on)
-		ns.LootKey.Choose(on)
-	end } },
-	{ key = "lootkey", label = L["Loot key"], subtitle = L["Run to the corpse and loot it with one key."],
-		build = Sections("Key", "Combat"), pinned = LootPage.STAGE },
-	{ key = "marker", label = L["Marker"], subtitle = L["What stands on the corpse."],
-		build = Sections("Marker", "Extras"), pinned = LootPage.STAGE },
-	{ key = "popup", label = L["Popup"], subtitle = L["The words and the key above the corpse."],
-		build = Sections("Plaque", "Position"), pinned = LootPage.STAGE },
-	{ key = "options", label = L["Options"], subtitle = L["Sounds and the minimap button."], build = BuildOptions },
-	{ key = "help", label = L["Commands"], subtitle = L["Every command."], build = BuildHelp, reset = false },
-}
+-- True beside a BagsNasty that lists our pages in its menu, under our own heading and icon. Its minimap button is
+-- then the one door, like for the other addons in there.
+local function InBagsNasty()
+	local api = _G.BagsNastyAPI
+	return type(api) == "table" and api.HostsLootScooper == true
+end
+
+-- The pages, top to bottom: the loot key's, then ours.
+local function Pages()
+	local pages = LootPage.Pages()
+	if not InBagsNasty() then
+		pages[#pages + 1] = { key = "options", label = L["Options"], subtitle = L["The minimap button."],
+			build = BuildOptions }
+	end
+	pages[#pages + 1] = { key = "help", label = L["Commands"], subtitle = L["Every command."], build = BuildHelp,
+		reset = false }
+	return pages
+end
 
 -- ----------------------------------------------------------------- the window
 
@@ -80,7 +70,7 @@ function Settings.Window()
 				ns.LootKey.Apply()
 				Settings.UpdateMinimap()
 			end,
-			pages = PAGES,
+			pages = Pages(),
 			onError = ns.Fault,
 			version = Kit.Version(ns.ADDON),
 			suite = "LootScooper",
@@ -108,28 +98,44 @@ function Settings.SetUnlocked(on)
 	Settings.Refresh()
 end
 
+-- BagsNasty's entry in the menu while our pages are in its window, else nil.
+local function Host()
+	return Kit.HostOf("LootScooper") and Kit.SuiteEntry("BagsNasty") or nil
+end
+
 -- A right-click on an unlocked popup locks both, also with the window closed. For OnMouseUp.
 function Settings.LockOnRight(_, button)
-	if button == "RightButton" and ns.LootKey.IsUnlocked() then
+	if button ~= "RightButton" or not ns.LootKey.IsUnlocked() then
+		return
+	end
+	local host = Host()
+	if host and host.setUnlocked then
+		host.setUnlocked(false) -- its popups were unlocked with ours
+	else
 		Settings.SetUnlocked(false)
 	end
 end
 
--- Opens the window on page key (or the last page shown).
+-- Opens the window on page key (or the last page shown): BagsNasty's when it has our pages.
 function Settings.Open(key)
+	if Kit.OpenHosted("LootScooper", key) then
+		return
+	end
 	Settings.Window():Open(key)
 	Settings.frame = win.frame -- for tests
 	PaintLock()
 end
 
--- True while the window is open.
+-- True while our pages are open, here or in BagsNasty's window.
 function Settings.IsShown()
-	return win ~= nil and win:IsShown()
+	return Kit.HostedShown("LootScooper") or win ~= nil and win:IsShown()
 end
 
 -- Opens or closes the window.
 function Settings.Toggle()
-	if Settings.IsShown() then
+	if Kit.ToggleHosted("LootScooper") then
+		return
+	elseif Settings.IsShown() then
 		win:Close()
 	else
 		Settings.Open()
@@ -141,6 +147,10 @@ function Settings.Refresh()
 	if win then
 		win:Refresh()
 		PaintLock()
+	end
+	local host = Host()
+	if host and host.refresh then
+		host.refresh()
 	end
 end
 
@@ -181,7 +191,12 @@ function Settings.Setup()
 		Settings.Open()
 	end, window = function()
 		return Settings.Window()
-	end })
+	end, host = InBagsNasty() and "BagsNasty" or nil, pages = Pages(), db = function()
+		return ns.db
+	end, movable = ns.LootKey })
+	if InBagsNasty() then
+		return
+	end
 	Settings.minimap = Kit.NewMinimapButton({
 		name = "LootScooper",
 		icon = ns.ICON,

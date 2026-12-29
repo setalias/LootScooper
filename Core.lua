@@ -26,8 +26,8 @@ ns.InCombat = Kit.InCombat
 
 -- Where the addon's textures and sounds live.
 ns.MEDIA = "Interface\\AddOns\\LootScooper\\media\\"
--- The addon's painted icon where the kit has one, else our own copy.
-ns.ICON = Kit.BadgeIcon("LootScooper") or (ns.MEDIA .. "icon")
+-- The addon's painted icon, from the kit.
+ns.ICON = Kit.BadgeIcon("LootScooper")
 
 -- -------------------------------------------------------------------- chat
 

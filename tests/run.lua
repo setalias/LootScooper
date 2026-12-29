@@ -108,6 +108,8 @@ test("the TOC lists files that exist, and names the version, the settings and th
 	has(toc, "\n## SavedVariables: LootScooperDB\n")
 	has(toc, "\n## X-Curse-Project-ID: 1916736\n")
 	has(toc, "## Interface: 16001")
+	has(toc, "media\\badge_LS")
+	ok(io.open("Libs/ForeverKit/media/badge_LS.tga"), "the icon")
 end)
 
 test("login: on, with F, nothing in chat and no error", function()
@@ -200,7 +202,7 @@ test("settings: every page opens, and Reset page works on each", function()
 	local state = Mock.DefaultState()
 	state.savedDB = Known()
 	local ns = Mock.Login(state)
-	for _, key in ipairs({ "lootkey", "marker", "popup", "options", "help" }) do
+	for _, key in ipairs({ "lootkey", "marker", "popup", "sounds", "options", "help" }) do
 		ns.Settings.Open(key)
 		eq(ns.Settings.pages[key].scroll.shown, true, key)
 		ok(#ns.Settings.pages[key].items > 0, key .. " has rows")
@@ -297,6 +299,49 @@ test("the power button and a right-click on the minimap button turn it off", fun
 	ns.db.minimapHide = true
 	ns.Settings.UpdateMinimap()
 	eq(ns.lastError, nil)
+end)
+
+test("beside BagsNasty its pages are in that menu, with one Unlock for both and no minimap button of its own", function()
+	local state = Mock.DefaultState()
+	state.savedDB = Known()
+	_G.BagsNastyAPI = { HostsLootScooper = true }
+	local ns = Mock.Login(state)
+	eq(ns.Settings.minimap, nil)
+	local Kit = LibStub("ForeverKit-1")
+	local db, window, refreshed = {}, nil, 0
+	local entry = Kit.SuiteEntry("LootScooper")
+	Kit.RegisterSuite({ key = "BagsNasty", title = "BagsNasty", open = function() end, window = function()
+		window = window or Kit.NewSettings({ name = "HostSettings", suite = "BagsNasty", db = function()
+			return db
+		end, defaults = {}, pages = { { group = "BagsNasty" }, { key = "a", label = "A", build = function() end } } })
+		return window
+	end, setUnlocked = function(on)
+		entry.movable.SetUnlocked(on)
+	end, refresh = function()
+		refreshed = refreshed + 1
+	end })
+	ns.Settings.Open("marker")
+	eq(window:IsShown(), true, "BagsNasty's window")
+	eq(window.current, "LootScooper:marker")
+	eq(ns.Settings.IsShown(), true)
+	eq(window.pages["LootScooper:options"], nil, "no minimap page")
+	ns.db.lootKeyMark = "snow"
+	window.pages["LootScooper:marker"]:ResetToDefaults()
+	eq(ns.db.lootKeyMark, ns.DEFAULTS.lootKeyMark, "Reset page reaches our settings")
+	ns.LootKey.SetUnlocked(true)
+	_G.LootScooperLootKey.scripts.OnMouseUp(_G.LootScooperLootKey, "RightButton")
+	eq(ns.LootKey.IsUnlocked(), false)
+	ns.LootKey.SetUnlocked(true)
+	local before = refreshed
+	state.combat = true
+	Mock.Fire("PLAYER_REGEN_DISABLED")
+	eq(ns.LootKey.IsUnlocked(), false)
+	ok(refreshed > before, "a fight locks it, and its Unlock button follows")
+	state.combat = false
+	SlashCmdList.LOOTSCOOPER("")
+	eq(window:IsShown(), false, "/scoop closes it")
+	eq(ns.lastError, nil)
+	_G.BagsNastyAPI = nil
 end)
 
 test("beside HarvestMate it is on, and loots in fights only", function()

@@ -44,7 +44,7 @@ read_globals = {
 files["Locales/**"] = { max_line_length = false }
 
 files["tests/**"] = {
-	globals = { "_G", "BagsNastyDB" },
+	globals = { "_G", "BagsNastyDB", "BagsNastyAPI" },
 	allow_defined_top = true,
 	max_line_length = false,
 	ignore = { "111", "112", "113", "122", "142", "143", "212" },
