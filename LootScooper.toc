@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: LootScooper
+## Notes: One key runs you to the corpse and loots it, even in combat. /scoop
+## Notes-deDE: Eine Taste bringt dich zur Leiche und plündert sie, auch im Kampf. /scoop
+## Notes-frFR: Une touche vous mène au cadavre et le fouille, même en combat. /scoop
+## Notes-esES: Una tecla te lleva al cadáver y lo despoja, incluso en combate. /scoop
+## Notes-esMX: Una tecla te lleva al cadáver y lo despoja, incluso en combate. /scoop
+## Author: rooster808
+## Version: @project-version@
+## Category: Inventory
+## Category-deDE: Inventar
+## Category-frFR: Inventaire
+## Category-esES: Inventario
+## Category-esMX: Inventario
+## X-Curse-Project-ID: 1916736
+## X-Localizations: enUS, deDE, frFR, esES, esMX
+## IconTexture: Interface\AddOns\LootScooper\media\icon
+## OptionalDeps: BagsNasty, HarvestMate
+## SavedVariables: LootScooperDB
+
+Libs\LibStub\LibStub.lua
+Libs\ForeverKit\Kit.lua
+Libs\ForeverKit\Items.lua
+Libs\ForeverKit\Settings.lua
+Libs\ForeverKit\Panel.lua
+Libs\ForeverKit\TextWindow.lua
+Libs\ForeverKit\Minimap.lua
+Core.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Compat.lua
+Welcome.lua
+Keys.lua
+LootDefaults.lua
+LootPopup.lua
+LootMarks.lua
+LootFun.lua
+LootKill.lua
+LootKey.lua
+LootPage.lua
+Settings.lua

@@ -1,0 +1,21 @@
+package-as: LootScooper
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - CONTRIBUTING.md
+  - tests
+  - tools
+  - media/art
+  - media/banner.png
+  - media/logo.png
+  - Libs/ForeverKit/SOURCE
+  - SOURCE
+  - .github
+  - .luacheckrc
+  - .editorconfig
+  - .gitattributes
+  - .gitignore

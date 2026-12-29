@@ -1,0 +1,11 @@
+# Changelog
+
+## Unreleased
+
+First version.
+
+- Press F to run to a corpse and loot it, in combat too.
+- Press F again to get your last enemy back.
+- 32 markers for the corpse, from fireflies to northern lights, or none.
+- Pick your own key, marker, colors, sizes and sounds.
+- Your loot key settings from BagsNasty come along the first time.
