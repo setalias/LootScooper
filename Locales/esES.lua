@@ -54,7 +54,7 @@ ns.AddLocale("esES", {
 	["Gold flames after 5 kills, orange after 10, blue after 20. Dying puts them out."] = "Llamas doradas tras 5 muertes, naranjas tras 10, azules tras 20. Si mueres, se apagan.",
 	["Green and gold"] = "Verde y dorado",
 	["Green and white"] = "Verde y blanco",
-	["Hallow's End, Winter Veil, Easter, July 4th and more, all of that day. Your own pick wins."] = "En Halloween, el Festival de Invierno, Pascua, el 4 de julio y más: durante todo ese día. Una marca que elijas tú tiene prioridad.",
+	["Hallow's End, Winter Veil, Easter, July 4th and more, for 10 corpses that day. Your own pick wins."] = "En Halloween, el Festival de Invierno, Pascua, el 4 de julio y más: para los 10 primeros cadáveres que saquees ese día. Una marca que elijas tú tiene prioridad.",
 	["Hearts"] = "Corazones",
 	["Height above the corpse"] = "Altura sobre el cadáver",
 	["Hide Questie's nameplate icons"] = "Ocultar los iconos de Questie en las placas",
