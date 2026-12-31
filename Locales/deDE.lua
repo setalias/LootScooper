@@ -54,7 +54,7 @@ ns.AddLocale("deDE", {
 	["Gold flames after 5 kills, orange after 10, blue after 20. Dying puts them out."] = "Goldene Flammen nach 5 Tötungen, orange nach 10, blau nach 20. Dein Tod löscht sie.",
 	["Green and gold"] = "Grün und Gold",
 	["Green and white"] = "Grün und Weiß",
-	["Hallow's End, Winter Veil, Easter, July 4th and more, for 10 corpses that day. Your own pick wins."] = "An Schlotternächte, Winterhauch, Ostern, dem 4. Juli und mehr: für die ersten 10 Leichen, die du an dem Tag plünderst. Eine selbst gewählte Markierung hat Vorrang.",
+	["Hallow's End, Winter Veil, Easter, July 4th and more, for 5 corpses that day. Your own pick wins."] = "An Schlotternächte, Winterhauch, Ostern, dem 4. Juli und mehr: für die ersten 5 Leichen, die du an dem Tag plünderst. Eine selbst gewählte Markierung hat Vorrang.",
 	["Hearts"] = "Herzen",
 	["Height above the corpse"] = "Höhe über der Leiche",
 	["Hide Questie's nameplate icons"] = "Questies Symbole an Namensplaketten ausblenden",

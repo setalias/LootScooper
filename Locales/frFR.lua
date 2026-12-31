@@ -54,7 +54,7 @@ ns.AddLocale("frFR", {
 	["Gold flames after 5 kills, orange after 10, blue after 20. Dying puts them out."] = "Flammes dorées après 5 victimes, orange après 10, bleues après 20. Votre mort les éteint.",
 	["Green and gold"] = "Vert et or",
 	["Green and white"] = "Vert et blanc",
-	["Hallow's End, Winter Veil, Easter, July 4th and more, for 10 corpses that day. Your own pick wins."] = "À la Sanssaint, au Voile d'hiver, à Pâques, le 4 juillet et plus : pour les 10 premiers cadavres que vous fouillez ce jour-là. Un repère que vous choisissez l'emporte.",
+	["Hallow's End, Winter Veil, Easter, July 4th and more, for 5 corpses that day. Your own pick wins."] = "À la Sanssaint, au Voile d'hiver, à Pâques, le 4 juillet et plus : pour les 5 premiers cadavres que vous fouillez ce jour-là. Un repère que vous choisissez l'emporte.",
 	["Hearts"] = "Cœurs",
 	["Height above the corpse"] = "Hauteur au-dessus du cadavre",
 	["Hide Questie's nameplate icons"] = "Masquer les icônes de Questie sur les barres d'info",
