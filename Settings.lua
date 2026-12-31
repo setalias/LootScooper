@@ -29,9 +29,12 @@ end
 -- The Commands page.
 local function BuildHelp(page)
 	page:Section(L["Commands"])
-	for _, line in ipairs(ns.Help()) do
-		page:Text(line)
+	local rows = {}
+	for i, line in ipairs(ns.Help()) do
+		local command, does = line:match("^(/.-) %- (.+)$")
+		rows[i] = { command or line, does or "" }
 	end
+	page:Table(rows)
 end
 
 -- True beside a BagsNasty that lists our pages in its menu, under our own heading and icon. Its minimap button is
@@ -45,10 +48,12 @@ end
 local function Pages()
 	local pages = LootPage.Pages()
 	if not InBagsNasty() then
-		pages[#pages + 1] = { key = "options", label = L["Options"], subtitle = L["The minimap button."],
+		pages[#pages + 1] = { key = "options", icon = "Interface\\Icons\\INV_Gizmo_02",
+			label = L["Options"], subtitle = L["The minimap button."],
 			build = BuildOptions }
 	end
-	pages[#pages + 1] = { key = "help", label = L["Commands"], subtitle = L["Every command."], build = BuildHelp,
+	pages[#pages + 1] = { key = "help", icon = "Interface\\Icons\\INV_Misc_Book_09",
+		label = L["Commands"], subtitle = L["Every command."], build = BuildHelp,
 		reset = false }
 	return pages
 end
@@ -74,6 +79,7 @@ function Settings.Window()
 			onError = ns.Fault,
 			version = Kit.Version(ns.ADDON),
 			suite = "LootScooper",
+			boxes = true,
 			footer = { { L["Unlock"], 80, function()
 				Settings.SetUnlocked(not ns.LootKey.IsUnlocked())
 			end } },
