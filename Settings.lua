@@ -48,11 +48,11 @@ end
 local function Pages()
 	local pages = LootPage.Pages()
 	if not InBagsNasty() then
-		pages[#pages + 1] = { key = "options", icon = "Interface\\Icons\\INV_Gizmo_02",
+		pages[#pages + 1] = { key = "options", icon = "Interface\\Icons\\INV_Misc_Gear_01",
 			label = L["Options"], subtitle = L["The minimap button."],
 			build = BuildOptions }
 	end
-	pages[#pages + 1] = { key = "help", icon = "Interface\\Icons\\INV_Misc_Book_09",
+	pages[#pages + 1] = { key = "help", icon = ns.MEDIA .. "page-commands",
 		label = L["Commands"], subtitle = L["Every command."], build = BuildHelp,
 		reset = false }
 	return pages
