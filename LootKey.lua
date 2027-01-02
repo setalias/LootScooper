@@ -1133,7 +1133,8 @@ local function Show(act, unit)
 	local stoodOn = pinned
 	if act and ns.db.lootKeyPin then
 		Build()
-		local plate = PlateOf(unit)
+		-- The last kill is not the target yet: the nameplate there is a living enemy's, and the kill has none.
+		local plate = act ~= "fetch" and PlateOf(unit) or nil
 		if plate then
 			waiting = nil
 		else
@@ -1165,7 +1166,7 @@ local function Show(act, unit)
 		elseif not ok or (not Kit.IsSecret(name) and name == nil) then
 			name = ""
 		end
-		Paint(name, act, unit)
+		Paint(name, act, act ~= "fetch" and unit or nil)
 		f:Show()
 	end
 end

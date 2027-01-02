@@ -19,6 +19,7 @@ local SKIP = {
 	["loot extras: quest mark, crown, kill streak"] = true, -- the quest mark needs its quests
 	["settings: LootScooper turns off with a power button in the menu"] = true,
 	["loot key: rests while the LootScooper addon"] = true,
+	["settings: inside a built-in addon's pages the rest"] = true, -- its menu with PackYerBags and FullSend in it
 	["loot marker: team colors"] = true, -- on its page; ours is below
 	["loot popup: its settings page, the tiles"] = true,
 	["loot key: settings left on by a crash"] = true, -- opens its page; ours is below

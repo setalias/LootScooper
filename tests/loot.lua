@@ -478,6 +478,29 @@ test("loot key: the popup stands on the corpse's nameplate, or at its own spot w
 	eq(state.cvars.SoftTargetNameplateInteract, "0", "put back")
 end)
 
+test("loot key: the marker never stands on a living target while the last kill behind you has loot", function()
+	local state = Mock.DefaultState()
+	state.now, state.padBar, state.spot = 100, "safe", { 0, 0 }
+	local ns = LootKeyOn(state)
+	local plate = CreateFrame("Frame")
+	plate:Show()
+	plate.IsVisible = function()
+		return true
+	end
+	state.units.target = { hostile = true, name = "Boar", id = "Creature-9" }
+	ns.LootKey.Poll()
+	state.units.target = { hostile = true, name = "Ogre", id = "Creature-ogre" }
+	state.fallen, state.plates = { ["Creature-9"] = true }, { target = plate }
+	for now = 101, 102 do
+		state.now = now
+		ns.LootKey.Poll()
+	end
+	eq(Mock.keys.F, "CLICK LootScooperLootFetch", "the key still loots the last kill")
+	eq(_G.LootScooperLootKey.shown, true, "and the popup says so")
+	eq(_G.LootScooperLootKey.anchors[1][2], _G.UIParent, "at its own spot")
+	eq(_G.LootScooperLootKey.mark.shown, false, "without the marker")
+end)
+
 test("loot key: moving the marker or the popup never stretches the marker", function()
 	local ns = Mock.Login(Mock.DefaultState())
 	local p = ns.LootPopup.New(_G.UIParent)
@@ -1906,6 +1929,32 @@ test("loot popup: the game's loot bag icon hides under the popup and comes back"
 	state.units.softinteract = { name = "Mailbox" }
 	Ticks()
 	eq(icon.alpha, 1)
+end)
+
+test("settings: inside a built-in addon's pages the rest of the menu steps back", function()
+	local ns = Mock.Login(Mock.DefaultState())
+	local win = ns.Settings.Window()
+	local function Head(name)
+		for _, it in ipairs(win.navItems) do
+			if it.group and it.group.group == name then
+				return it.heading
+			end
+		end
+	end
+	ns.Settings.Open("sell")
+	eq(win:InGuest(), false, "a LootScooper page")
+	eq(Head("PackYerBags").alpha, 1)
+	eq(Head("FullSend").alpha, 1, "nothing steps back on LootScooper's own pages")
+	eq(win:Outside(win:PageDef("display")), false)
+	local K = LibStub("ForeverKit-1")
+	win:Open(K.GuestKey("PackYerBags", "swap"))
+	eq(win:InGuest(), true, "a PackYerBags page")
+	eq(Head("PackYerBags").alpha, 1, "its own heading leads")
+	ok(Head("FullSend").alpha < 0.5 and Head("LootScooper").alpha < 0.5, "the other addons' headings are faint")
+	eq(win:Outside(win:PageDef("display")), true, "LootScooper's own pages are outside")
+	eq(win:Outside(win:PageDef(K.GuestKey("PackYerBags", "offer"))), false, "PackYerBags' other pages are not")
+	ns.Settings.Open("display")
+	eq(Head("FullSend").alpha, 1, "back to normal")
 end)
 
 test("settings: LootScooper turns off with a power button in the menu, Loot rolls on its page", function()

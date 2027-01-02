@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- The marker no longer lands on a living enemy you target while your last kill still has loot on it.
+
 ## 1.0.1
 
 ### Changed
